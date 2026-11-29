@@ -32,8 +32,8 @@ This skill is third-party work, copied into skillz with its upstream license and
   - A blocker that is a ticket the run skips takes its state from the plan's ticket list when the plan leaves it out of `blockerStates`.
 
   The result also says which tracker was used. GitHub-mode prompts are otherwise unchanged from upstream.
-- `SKILL.md`: takes a spec issue number or a `.scratch` feature, and works out the tracker when given neither.
-- `tests/prompts.md`: the command is `/skillz:implement-tickets`, and it adds cases for ticket files.
+- `SKILL.md`: takes a spec issue number or a `.scratch` feature, and works out the tracker when given neither. Each invocation tries the current installed script path first. If Workflow rejects the path before starting, it retries with a fresh scratchpad copy or the script inline, keeping the same arguments.
+- `tests/prompts.md`: names the command `/skillz:implement-tickets` and adds cases for ticket files, rejected paths and retry failures, and using the current script after a mid-session update.
 - `tests/test_implement_tickets_workflow.py`: moved from upstream's `scripts/tests/` into the skill, so the skillz CI runs it. It finds the skill and repository root from its own location, its README check ends at the ticket-files paragraph, and it checks that a spec number picks the GitHub tracker.
 - `tests/test_implement_tickets_files.py`: added. The upstream tests rerun with ticket files, plus tests for the file tracker.
 - `PROVENANCE.md`: this file.
