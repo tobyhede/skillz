@@ -23,6 +23,8 @@
 ## Expected behavior
 
 - In a session whose working directory is any repository, not only this one, the command resolves the script from the installed skill's directory and calls the Workflow tool with that absolute `scriptPath` and `args` as a JSON object.
+- Run `/skillz:implement-tickets 56 plan` with a readable installed script outside the directories Workflow accepts. If Workflow rejects the path before starting, the retry uses an unchanged copy in an accepted scratchpad or passes the complete script inline with no `scriptPath` when no such scratchpad is available. Both preserve `{spec: 56, planOnly: true}`. Later calls needing the same script reuse a path returned by Workflow if it supplied one.
+- If the retry fails, the skill reports the error without claiming the run started. An unrelated error or a failure after startup does not trigger a fallback launch.
 - If the script is missing from the skill's directory, the skill stops and names the path it checked. It never searches the working directory for a copy.
 - In Codex, the skill says that workflows need Claude Code and stops.
 - When the run ends, the reply gives the run report and lists each PR with its place in the chain, CI state, and open findings.

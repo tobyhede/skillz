@@ -37,7 +37,10 @@ The workflow reads tickets from one of two trackers:
    - Otherwise it uses GitHub.
 
    For files, list the feature directories under `.scratch/` that hold an `issues/` directory. If there is exactly one, use it and say so; otherwise ask which feature to build. For GitHub, ask for the spec issue number. Start nothing until you have one.
-4. Call the Workflow tool with `scriptPath` set to the script's absolute path and `args`. Say in one line that it has started, which tracker it reads, and what it will build.
+4. Call the Workflow tool with `args` and the installed script's absolute path as `scriptPath`. If Workflow already returned a path for this script in this session, use that path instead.
+   - If Workflow rejects the path before starting because it is outside the working directory and the directories added to the session, retry with the same `args`. If the session has a writable scratchpad that Workflow accepts, copy the installed script there unchanged and pass the copy's absolute path as `scriptPath`. Otherwise, read the full installed script and pass its unchanged contents as `script`, omitting `scriptPath`. Being able to read the installed file does not mean Workflow accepts its path.
+   - If the retry fails, report the error and stop. Do not use this fallback after a run has started or for an unrelated error.
+   - Once Workflow confirms the run has started, say in one line which tracker it reads and what it will build.
 5. When it finishes, give the person its run report. List each PR it opened or updated, with its ticket, its place in the chain, CI state, and open findings.
 
 Never merge a PR, mark one ready, or change its tickets while the run is going. The workflow's own rules apply to every agent it starts.
