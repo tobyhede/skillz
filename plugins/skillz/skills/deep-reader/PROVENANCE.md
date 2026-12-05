@@ -2,11 +2,11 @@
 
 This skill is third-party work, vendored into skillz with its upstream license.
 
-- Upstream: <https://github.com/tronghieu/agent-skills/tree/831d1ae5c686a81b10f9c5b9cca04a7b8b97303d/skills/deep-reader>
-- Commit: `831d1ae5c686a81b10f9c5b9cca04a7b8b97303d`
+- Upstream: <https://github.com/tronghieu/agent-skills/tree/2ff973772abce5763a2ac4a94b178433d3c67ebd/skills/deep-reader>
+- Commit: `2ff973772abce5763a2ac4a94b178433d3c67ebd`
 - Author: Hieu T. Luu
 - License: MIT, see [LICENSE](LICENSE) (copied from the upstream repository root)
-- Imported: 2026-11-14
+- Imported: 2026-11-14, updated 2026-12-05
 
 ## Local changes
 
